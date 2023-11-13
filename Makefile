@@ -47,6 +47,7 @@ SRC_BONUS = ft_lstnew_bonus.c \
             ft_lstmap_bonus.c
 
 
+LIB =lift.h
 OBJECTS = $(SRC:.c=.o)
 OBJECTS_BONUS = $(SRC_BONUS:.c=.o)
 

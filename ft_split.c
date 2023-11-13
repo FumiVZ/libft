@@ -6,7 +6,7 @@
 /*   By: vzuccare <vzuccare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/07/20 19:14:57 by vzuccare          #+#    #+#             */
-/*   Updated: 2023/11/13 13:02:40 by vzuccare         ###   ########.fr       */
+/*   Updated: 2023/11/13 19:02:17 by vzuccare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,8 @@ char	**ft_split(char const *s, char c)
 	j = 0;
 	len = count_word((char *) s, c);
 	tab = malloc((len + 1) * sizeof(char *));
+	if (!tab)
+		return (NULL);
 	while (i < len)
 	{
 		while (is_charset(s[j], c) == 1 && s[j])

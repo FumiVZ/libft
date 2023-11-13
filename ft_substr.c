@@ -6,7 +6,7 @@
 /*   By: vzuccare <vzuccare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/07 14:06:10 by vzuccare          #+#    #+#             */
-/*   Updated: 2023/11/13 13:15:07 by vzuccare         ###   ########.fr       */
+/*   Updated: 2023/11/13 18:56:27 by vzuccare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	if (ft_strlen(s) - start < len)
 		len = ft_strlen(s) - start;
 	str = malloc(sizeof(char) * len + 1);
+	if (!str)
+		return (NULL);
 	while ((i < len) && s[start])
 	{
 		str[i] = s[start];

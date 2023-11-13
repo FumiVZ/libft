@@ -6,20 +6,20 @@
 /*   By: vzuccare <vzuccare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/13 13:52:59 by vzuccare          #+#    #+#             */
-/*   Updated: 2023/11/13 15:06:00 by vzuccare         ###   ########.fr       */
+/*   Updated: 2023/11/13 18:40:40 by vzuccare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-t_list	*ft_lstnew(void *content)
+t_list	*lstnew(void *content)
 {
-	t_list	new;
+	t_list	*link;
 
-	new = malloc(t_list);
-	if (!new)
+	link = (t_list *)malloc(sizeof(t_list));
+	if (!(link))
 		return (NULL);
-	new->content = content;
-	new->next = NULL;
-	return (content);
+	link->content = (void *)content;
+	link->next = NULL;
+	return (link);
 }

@@ -6,7 +6,7 @@
 /*   By: vzuccare <vzuccare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/12 19:29:14 by vzuccare          #+#    #+#             */
-/*   Updated: 2023/11/13 10:27:52 by vzuccare         ###   ########.fr       */
+/*   Updated: 2023/11/13 18:33:50 by vzuccare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,13 +48,4 @@ char	*ft_itoa(int n)
 		digits--;
 	}
 	return (str);
-}
-
-#include <stdio.h>
-#include <stdlib.h>
-int	main(int	argc, char **argv)
-{
-	argc *= 1;
-
-	printf("%s", ft_itoa(atoi(argv[1])));
 }
