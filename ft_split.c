@@ -5,76 +5,79 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: vzuccare <vzuccare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/10 17:58:46 by vzuccare          #+#    #+#             */
-/*   Updated: 2023/11/12 19:28:19 by vzuccare         ###   ########.fr       */
+/*   Created: 2023/07/20 19:14:57 by vzuccare          #+#    #+#             */
+/*   Updated: 2023/11/13 13:02:40 by vzuccare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include <stdlib.h>
 
-int	ft_countwords(char *s, char c)
+int	is_charset(char c, char charset)
 {
-	size_t	i;
-	size_t	count;
+	if (charset == c)
+		return (1);
+	return (0);
+}
 
-	i = 0;
+int	count_word(char *s, char c)
+{
+	int	i;
+	int	count;
+
 	count = 0;
+	i = 0;
 	while (s[i])
 	{
-		while (s[i] == c && s[i])
+		while ((is_charset(s[i], c) == 1) && s[i])
 			i++;
-		if (s[i] && s[i] != c)
+		if (s[i])
 			count++;
-		while (s[i] != c && s[i])
+		while (is_charset(s[i], c) == 0 && s[i])
 			i++;
 	}
 	return (count);
 }
 
-char	*ft_createword(char	*s, char c)
+char	*create_word(char *s, char c)
 {
-	size_t	i;
-	size_t	j;
-	char	*str;
+	int		j;
+	char	*tab;
 
-	i = 0;
 	j = 0;
-	while (s[i] != c && s[i])
-		i++;
-	str = malloc((i + 1) * sizeof(char));
-	if (!str)
-		return (str);
-
-	while (j < i)
-	{
-		str[j] = s[j];
+	while (is_charset(s[j], c) == 0 && s[j])
 		j++;
+	tab = malloc((j + 1) * sizeof(char));
+	if (!tab)
+		return (NULL);
+	tab[j] = '\0';
+	while (j > 0)
+	{
+		j--;
+		tab[j] = s[j];
 	}
-	str[i] = '\0';
-	return (str);
+	return (tab);
 }
 
 char	**ft_split(char const *s, char c)
 {
-	size_t	i;
-	size_t	words;
-	size_t	j;
-	char	**str;
+	int			i;
+	char		**tab;
+	int			len;
+	int			j;
 
 	i = 0;
-	j = -1;
-	words = ft_countwords((char *)s, c);
-	str = malloc(sizeof(char *) * (words + 1));
-	while (j < words)
+	j = 0;
+	len = count_word((char *) s, c);
+	tab = malloc((len + 1) * sizeof(char *));
+	while (i < len)
 	{
-		while (s[i] == c && s[i])
-			i++;
-		if (s[i] && s[i] != c)
-			str[++j] = ft_createword((char *)&s[i], c);
-		while (s[i] != c && s[i])
-			i++;
+		while (is_charset(s[j], c) == 1 && s[j])
+			j++;
+		tab[i] = create_word((char *) &s[j], c);
+		i++;
+		while (is_charset(s[j], c) == 0 && s[j])
+			j++;
 	}
-	str[j] = NULL;
-	return (str);
+	tab[i] = NULL;
+	return (tab);
 }
-
