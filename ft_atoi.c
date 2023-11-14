@@ -6,7 +6,7 @@
 /*   By: vzuccare <vzuccare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/07/09 08:01:27 by vzuccare          #+#    #+#             */
-/*   Updated: 2023/11/10 13:46:10 by vzuccare         ###   ########.fr       */
+/*   Updated: 2023/11/14 15:10:01 by vzuccare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,13 @@ static long int	ft_strtol(const char *str)
 	}
 	while (str[i] >= '0' && str[i] <= '9')
 	{
+		if (value != ((value * 10) + str[i]) + ((value / 10) - str[i]))
+		{
+			if (value < 0)
+				return (0);
+			else
+				return (-1);
+		}
 		value = value * 10 + str[i] - '0';
 		i++;
 	}

@@ -6,18 +6,20 @@
 /*   By: vzuccare <vzuccare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/12 19:29:14 by vzuccare          #+#    #+#             */
-/*   Updated: 2023/11/13 18:33:50 by vzuccare         ###   ########.fr       */
+/*   Updated: 2023/11/14 14:46:50 by vzuccare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-size_t	ft_digits(int n)
+static size_t	ft_digits(int n)
 {
 	size_t	count;
 
-	count = 0;
-	while (n)
+	count = 1;
+	if (n < 0)
+		count++;
+	while (n / 10 != 0)
 	{
 		count++;
 		n = n / 10;
@@ -27,25 +29,29 @@ size_t	ft_digits(int n)
 
 char	*ft_itoa(int n)
 {
-	size_t	digits;
-	char	*str;
+	long int	nb;
+	size_t		digits;
+	char		*str;
 
-	digits = ft_digits(n);
-	if (n < 0)
+	nb = (long int)n;
+	digits = ft_digits(nb);
+	str = malloc((digits + 1) * sizeof(char));
+	str[digits] = '\0';
+	if (nb < 0)
 	{
-		str = malloc((digits + 2) * sizeof(char));
-		if (!str)
-			return (NULL);
 		str[0] = '-';
-		digits--;
+		nb *= -1;
 	}
-	else
-		str = malloc((digits + 1) * sizeof(char));
+	if (nb == 0)
+	{
+		str[0] = '0';
+		return (str);
+	}
 	while (digits > 0)
 	{
+		digits--;
 		str[digits] = n % 10 + '0';
 		n = n / 10;
-		digits--;
 	}
 	return (str);
 }

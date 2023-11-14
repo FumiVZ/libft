@@ -6,7 +6,7 @@
 /*   By: vzuccare <vzuccare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/07 12:37:47 by vzuccare          #+#    #+#             */
-/*   Updated: 2023/11/10 13:46:20 by vzuccare         ###   ########.fr       */
+/*   Updated: 2023/11/14 14:50:50 by vzuccare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	ft_memcmp( const void *s1, const void *s2, size_t n )
 	i = 0;
 	cpointer1 = (unsigned char *)s1;
 	cpointer2 = (unsigned char *)s2;
-	while ((cpointer1[i] || cpointer2[i]) && i < n)
+	while (i < n)
 	{
 		if (cpointer1[i] != cpointer2[i])
 			return (cpointer1[i] - cpointer2[i]);
