@@ -6,7 +6,7 @@
 /*   By: vzuccare <vzuccare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/07 12:17:02 by vzuccare          #+#    #+#             */
-/*   Updated: 2023/11/09 13:10:30 by vzuccare         ###   ########.fr       */
+/*   Updated: 2023/11/15 23:09:03 by vzuccare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,11 +19,13 @@ char	*ft_strchr( const char *string, int searchedChar )
 	i = 0;
 	while (string[i])
 	{
-		if (string[i] == searchedChar)
+		if (string[i] == (char)searchedChar)
 			return ((char *)&string[i]);
 		i++;
 	}
 	if (string[i] == searchedChar)
+		return ((char *)&string[i]);
+	if (searchedChar == '\0')
 		return ((char *)&string[i]);
 	return (NULL);
 }

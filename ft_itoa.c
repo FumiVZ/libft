@@ -6,7 +6,7 @@
 /*   By: vzuccare <vzuccare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/12 19:29:14 by vzuccare          #+#    #+#             */
-/*   Updated: 2023/11/14 14:46:50 by vzuccare         ###   ########.fr       */
+/*   Updated: 2023/11/15 14:27:53 by vzuccare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,12 @@ static size_t	ft_digits(int n)
 	return (count);
 }
 
+static char	*zero_case(char	*str)
+{
+	str[0] = '0';
+	return (str);
+}
+
 char	*ft_itoa(int n)
 {
 	long int	nb;
@@ -36,6 +42,8 @@ char	*ft_itoa(int n)
 	nb = (long int)n;
 	digits = ft_digits(nb);
 	str = malloc((digits + 1) * sizeof(char));
+	if (!str)
+		return (NULL);
 	str[digits] = '\0';
 	if (nb < 0)
 	{
@@ -43,15 +51,12 @@ char	*ft_itoa(int n)
 		nb *= -1;
 	}
 	if (nb == 0)
+		return (zero_case(str));
+	while (digits > 0 && str[digits - 1] != '-')
 	{
-		str[0] = '0';
-		return (str);
-	}
-	while (digits > 0)
-	{
-		digits--;
-		str[digits] = n % 10 + '0';
-		n = n / 10;
+		--digits;
+		str[digits] = nb % 10 + '0';
+		nb = nb / 10;
 	}
 	return (str);
 }

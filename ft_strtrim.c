@@ -6,7 +6,7 @@
 /*   By: vzuccare <vzuccare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/09 14:54:43 by vzuccare          #+#    #+#             */
-/*   Updated: 2023/11/10 17:55:57 by vzuccare         ###   ########.fr       */
+/*   Updated: 2023/11/15 22:34:21 by vzuccare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,6 @@ char	*ft_strtrim(char const *s1, char const *set)
 		i++;
 		j++;
 	}
-	str[i] = '\0';
+	str[j] = '\0';
 	return (str);
 }

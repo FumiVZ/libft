@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: vzuccare <vzuccare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/14 13:05:08 by vzuccare          #+#    #+#             */
-/*   Updated: 2023/11/14 15:34:19 by vzuccare         ###   ########.fr       */
+/*   Created: 2023/11/15 15:53:08 by vzuccare          #+#    #+#             */
+/*   Updated: 2023/11/15 16:11:12 by vzuccare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,5 +14,15 @@
 
 void	ft_lstadd_back(t_list **lst, t_list *new)
 {
-	
+	t_list	*temp;
+
+	if (!*lst)
+	{
+		*lst = new;
+		return ;
+	}
+	temp = *lst;
+	while (temp->next)
+		temp = temp->next;
+	temp->next = new;
 }
