@@ -6,13 +6,11 @@
 /*   By: vzuccare <vzuccare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/06 15:15:50 by vzuccare          #+#    #+#             */
-/*   Updated: 2023/11/07 16:09:32 by vzuccare         ###   ########.fr       */
+/*   Updated: 2023/11/16 10:45:47 by vzuccare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
-
-size_t	ft_isascii(int c)
+int	ft_isascii(int c)
 {
 	if ((c >= 0) && (c <= 127))
 		return (1);

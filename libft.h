@@ -6,7 +6,7 @@
 /*   By: vzuccare <vzuccare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/09 14:25:31 by vzuccare          #+#    #+#             */
-/*   Updated: 2023/11/15 15:55:22 by vzuccare         ###   ########.fr       */
+/*   Updated: 2023/11/17 13:57:01 by vzuccare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,8 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <unistd.h>
+#include <limits.h>
+#include <stdint.h>
 
 typedef struct s_list
 {
@@ -24,11 +26,11 @@ typedef struct s_list
 int				ft_atoi(const char *str);
 void			ft_bzero(void *s, size_t n);
 void			*ft_calloc(size_t nmemb, size_t size);
-size_t			ft_isdigit(int c);
-size_t			ft_isalnum(int c);
-size_t			ft_isalpha(int c);
-size_t			ft_isascii(int c);
-size_t			ft_isprint(int c);
+int				ft_isdigit(int c);
+int				ft_isalnum(int c);
+int				ft_isalpha(int c);
+int				ft_isascii(int c);
+int				ft_isprint(int c);
 void			*ft_memchr( const void *s, int c, size_t n );
 int				ft_memcmp( const void *s1, const void *s2, size_t n );
 void			*ft_memcpy(void *dest, const void *src, size_t n);

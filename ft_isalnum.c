@@ -6,13 +6,11 @@
 /*   By: vzuccare <vzuccare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/06 15:07:52 by vzuccare          #+#    #+#             */
-/*   Updated: 2023/11/09 13:04:19 by vzuccare         ###   ########.fr       */
+/*   Updated: 2023/11/16 10:45:41 by vzuccare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
-
-size_t	ft_isalnum(int c)
+int	ft_isalnum(int c)
 {
 	if ((c >= 65) && (c <= 90))
 		return (1);

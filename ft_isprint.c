@@ -6,13 +6,11 @@
 /*   By: vzuccare <vzuccare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/07 09:57:53 by vzuccare          #+#    #+#             */
-/*   Updated: 2023/11/08 12:29:19 by vzuccare         ###   ########.fr       */
+/*   Updated: 2023/11/16 10:45:52 by vzuccare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
-
-size_t	ft_isprint(int c)
+int	ft_isprint(int c)
 {
 	if ((c >= 32) && (c <= 126))
 		return (1);

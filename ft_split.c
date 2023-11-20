@@ -6,11 +6,25 @@
 /*   By: vzuccare <vzuccare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/07/20 19:14:57 by vzuccare          #+#    #+#             */
-/*   Updated: 2023/11/13 19:02:17 by vzuccare         ###   ########.fr       */
+/*   Updated: 2023/11/16 12:52:14 by vzuccare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdlib.h>
+#include "libft.h"
+
+char	*ft_exit(char **string, int j)
+{
+	int	i;
+
+	i = 0;
+	while (i < j)
+	{
+		free(string[i]);
+		i++;
+	}
+	free(string);
+	return ((char *) NULL);
+}
 
 int	is_charset(char c, char charset)
 {
@@ -38,7 +52,7 @@ int	count_word(char *s, char c)
 	return (count);
 }
 
-char	*create_word(char *s, char c)
+char	*create_word(char **string, char *s, char c, int i)
 {
 	int		j;
 	char	*tab;
@@ -48,7 +62,7 @@ char	*create_word(char *s, char c)
 		j++;
 	tab = malloc((j + 1) * sizeof(char));
 	if (!tab)
-		return (NULL);
+		return (ft_exit(string, i));
 	tab[j] = '\0';
 	while (j > 0)
 	{
@@ -75,7 +89,9 @@ char	**ft_split(char const *s, char c)
 	{
 		while (is_charset(s[j], c) == 1 && s[j])
 			j++;
-		tab[i] = create_word((char *) &s[j], c);
+		tab[i] = create_word(tab, (char *) &s[j], c, i);
+		if (!tab[i])
+			return (NULL);
 		i++;
 		while (is_charset(s[j], c) == 0 && s[j])
 			j++;

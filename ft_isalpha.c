@@ -6,13 +6,11 @@
 /*   By: vzuccare <vzuccare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/06 14:45:38 by vzuccare          #+#    #+#             */
-/*   Updated: 2023/11/07 16:08:35 by vzuccare         ###   ########.fr       */
+/*   Updated: 2023/11/16 10:45:44 by vzuccare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
-
-size_t	ft_isalpha(int c)
+int	ft_isalpha(int c)
 {
 	if ((c >= 65) && (c <= 90))
 		return (1);
