@@ -6,7 +6,7 @@
 /*   By: vzuccare <vzuccare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/09 14:25:31 by vzuccare          #+#    #+#             */
-/*   Updated: 2023/11/17 13:57:01 by vzuccare         ###   ########.fr       */
+/*   Updated: 2023/11/23 13:40:34 by vzuccare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,13 +42,13 @@ char			*ft_strjoin(char const *s1, char const *s2);
 int				ft_strncmp( const char *s1, const char *s2, size_t n );
 char			*ft_strnstr(const char *s1, const char *s2, size_t	len );
 char			*ft_strrchr( const char *string, int searchedChar );
-char			*ft_substr(char const *s, unsigned int start, size_t len);
+char			*ft_substr(char const *s, size_t start, size_t len);
 int				ft_tolower(int character);
 int				ft_toupper( int character );
 size_t			ft_strlen(const char *s);
 char			*ft_strtrim(char const *s1, char const *set);
-unsigned int	ft_strlcat(char *dest, char *src, unsigned int size);
-unsigned int	ft_strlcpy(char *dest, char *src, unsigned int size);
+size_t			ft_strlcat(char *dest, char *src, size_t size);
+size_t			ft_strlcpy(char *dest, char *src, size_t size);
 char			**ft_split(char const *s, char c);
 char			*ft_itoa(int n);
 char			*ft_strmapi(char const *s, char (*f)(unsigned int, char));

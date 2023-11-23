@@ -6,7 +6,7 @@
 /*   By: vzuccare <vzuccare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/07 12:17:02 by vzuccare          #+#    #+#             */
-/*   Updated: 2023/11/16 10:57:36 by vzuccare         ###   ########.fr       */
+/*   Updated: 2023/11/23 13:33:53 by vzuccare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 char	*ft_strchr( const char *string, int searchedChar )
 {
-	int	i;
+	size_t	i;
 
 	i = 0;
 	while (string[i])

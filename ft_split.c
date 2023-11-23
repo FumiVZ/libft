@@ -6,15 +6,15 @@
 /*   By: vzuccare <vzuccare@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/07/20 19:14:57 by vzuccare          #+#    #+#             */
-/*   Updated: 2023/11/16 12:52:14 by vzuccare         ###   ########.fr       */
+/*   Updated: 2023/11/23 13:41:13 by vzuccare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-char	*ft_exit(char **string, int j)
+char	*ft_exit(char **string, size_t j)
 {
-	int	i;
+	size_t	i;
 
 	i = 0;
 	while (i < j)
@@ -33,10 +33,10 @@ int	is_charset(char c, char charset)
 	return (0);
 }
 
-int	count_word(char *s, char c)
+size_t	count_word(char *s, char c)
 {
-	int	i;
-	int	count;
+	size_t	i;
+	size_t	count;
 
 	count = 0;
 	i = 0;
@@ -74,10 +74,10 @@ char	*create_word(char **string, char *s, char c, int i)
 
 char	**ft_split(char const *s, char c)
 {
-	int			i;
-	char		**tab;
-	int			len;
-	int			j;
+	size_t			i;
+	char			**tab;
+	size_t			len;
+	size_t			j;
 
 	i = 0;
 	j = 0;
